@@ -72,5 +72,6 @@ Why it matters:
 
 - **Raspberry Pi 3B.** It should work with the 64-bit system, but it has not been tested yet.
 - **SenseCAP M1 for 915 MHz** (`sensecap_m1_915`). Its board profile is included, but it has not run on that hardware.
+- **Seeed WM1302 (SPI) for US915 or AS923** on the Seeed WM1302 Pi HAT (`wm1302_pihat_915`, `wm1302_pihat_as923`). Their board profiles are included, but they have not run on that hardware. They need the version of the module with the SX1262 side radio: the AS923 version has one; for the US915 version no source says so for sure, so check it before you buy one.
 - **Other boards with an SX1302 or SX1303 concentrator.** They need an SX1261 or SX1262 side radio and a board profile. Modules without a side radio, such as the RAK2287 in many hotspot miners, do not work.
 - **Planned:** oeHoe's own boards with two SX1262 radios.
