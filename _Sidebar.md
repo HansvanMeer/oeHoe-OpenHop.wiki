@@ -1,6 +1,7 @@
 **oeHoe-OpenHop**
 
 - [Home](Home)
+- [Before you install](Before-you-install)
 - [Hardware and channels](Hardware-and-channels)
 - [How it works](How-it-works)
 - [System service](System-service)
