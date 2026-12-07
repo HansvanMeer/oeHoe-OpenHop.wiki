@@ -1,0 +1,1 @@
+oeHoe-OpenHop · documentation under [CC BY-NC 4.0](https://github.com/HansvanMeer/oeHoe-OpenHop/blob/main/LICENSES/CC-BY-NC-4.0.txt) · commercial use needs a separate agreement, see [COMMERCIAL.md](https://github.com/HansvanMeer/oeHoe-OpenHop/blob/main/COMMERCIAL.md)
