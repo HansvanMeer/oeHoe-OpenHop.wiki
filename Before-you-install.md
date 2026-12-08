@@ -16,11 +16,11 @@ The first time, the plugin page asks for one step as root, with the exact comman
 - loads `i2c-dev` at boot and adds a small service that tunes the SPI at every boot (CPU governor `performance`, SPI polling, real-time priority for the SPI thread);
 - adds OpenHop's user (`repeater`) to the groups `spi`, `i2c` and `gpio`.
 
-Then the Pi needs a reboot. These changes stay when you remove the plugin.
+Then the Pi needs a reboot. These changes stay when you remove the plugin. Before its first change to `config.txt` or `cmdline.txt`, the step keeps a copy of the file next to it, ending in `.before-oehoe`.
 
 ## What it changes in OpenHop
 
-- It writes the radio part of OpenHop's configuration (`radios`, `fabric`, `radio_type`, `modem_tcp` and `radio`), one sensor entry for itself and one per sensor of the board, and on a board with a GPS the GPS source (`enabled`, `source`, `device` and `baud_rate`). Everything else in the file stays as it is.
+- It writes the radio part of OpenHop's configuration (`radios`, `fabric`, `radio_type`, `modem_tcp` and `radio`), one sensor entry for itself and one per sensor of the board, and on a board with a GPS the GPS source (`enabled`, `source`, `device` and `baud_rate`). Everything else in the file stays as it is, also the sensor entries of other services: oeHoe-OpenHop recognises its own by the address of its status API.
 - Before every change it makes a backup of OpenHop's configuration in the plugin's data folder, readable only by its owner: the file holds the node's private key and passwords.
 - After a change it restarts OpenHop, through the sudo rule that OpenHop itself installs for its restart. oeHoe-OpenHop adds no sudo rights of its own.
 - A new name for a radio on the plugin page also renames that radio in OpenHop.
