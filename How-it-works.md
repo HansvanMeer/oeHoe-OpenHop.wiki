@@ -40,7 +40,7 @@ OpenHop does what it can do itself, and oeHoe-OpenHop does not do it a second ti
 
 The setup does what the plugin cannot do as OpenHop's user. It shows each change and changes nothing twice:
 
-- SPI and I2C on in `config.txt`, and a fixed VPU clock (`core_freq_min`), so that the SPI clock stays stable;
+- SPI and I2C on in `config.txt`, and on a Pi 4 a fixed VPU clock (`core_freq_min`, in a `[pi4]` section), so that the SPI clock stays stable;
 - on a board whose side radio has its chip select on another pin than CE1: the overlay that moves CE1 there;
 - on a board with a GPS on the UART: the UART on, no serial console on it, and OpenHop's user in the group `dialout`, so that OpenHop can read the GPS;
 - `i2c-dev` loaded at boot, and a small service that tunes the SPI at every boot (CPU governor `performance`, SPI polling, real-time priority for the SPI thread);

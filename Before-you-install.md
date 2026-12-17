@@ -2,7 +2,7 @@ What oeHoe-OpenHop needs, what it changes, what it runs and what it sends, so th
 
 ## What you need
 
-- A Raspberry Pi with the 64-bit Raspberry Pi OS.
+- A Raspberry Pi with the 64-bit Raspberry Pi OS: see [Which Raspberry Pi](Hardware-and-channels#which-raspberry-pi).
 - A supported board: see [Hardware and channels](Hardware-and-channels).
 - OpenHop 1.1.5 or newer, installed with its own installer.
 
@@ -10,7 +10,7 @@ What oeHoe-OpenHop needs, what it changes, what it runs and what it sends, so th
 
 The first time, the plugin page asks for one step as root, with the exact command. That step:
 
-- switches SPI and I2C on in `config.txt` and fixes the VPU clock (`core_freq_min`), so that the SPI clock stays stable;
+- switches SPI and I2C on in `config.txt`, and on a Pi 4 fixes the VPU clock (`core_freq_min`, in a `[pi4]` section), so that the SPI clock stays stable;
 - on a board whose side radio has its chip select on another pin than CE1: adds the overlay that moves CE1 there;
 - on a board with a GPS on the UART (the Seeed WM1302 Pi HAT): switches the UART on, removes the serial console from it and adds OpenHop's user to the group `dialout`, so that OpenHop can read the GPS;
 - loads `i2c-dev` at boot and adds a small service that tunes the SPI at every boot (CPU governor `performance`, SPI polling, real-time priority for the SPI thread);

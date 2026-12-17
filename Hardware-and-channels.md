@@ -14,12 +14,32 @@ The Seeed WM1302 LoRaWAN gateway module, SPI version for EU868, on Seeed's Pi HA
 
 | | SenseCAP M1 | WM1302 on the Pi HAT |
 |---|---|---|
-| Raspberry Pi | Built in (a Pi 4) | Your own; tested on a Pi 4 |
+| Raspberry Pi | Built in (a Pi 4) | Your own; tested on a Pi 4 and a Pi 3 Model B+, see [Which Raspberry Pi](#which-raspberry-pi) |
 | Side radio (channel E) | SX1261 | SX1262 |
 | GPS | None | Quectel L76K on the HAT; OpenHop reads it for its location and to keep the clock of the Pi right |
 | Front end on the transmit path | SKY66420 | The module's own (one front end with SAW filters) |
 | TX power | 12 to 27 dBm, from the TX gain table of the board | 12 to 27 dBm from the same table; the module is specified up to 26 dBm |
 | One-time setup as root | SPI, I2C and the SPI tuning | The same, plus the UART for the GPS |
+
+## Which Raspberry Pi
+
+The SenseCAP M1 has a Raspberry Pi 4 inside. For the WM1302 on the Pi HAT you choose the Raspberry Pi yourself. oeHoe-OpenHop needs the 64-bit Raspberry Pi OS, and so a Pi with a 64-bit processor.
+
+| Raspberry Pi | Works? |
+|---|---|
+| Pi 4 Model B | Yes, tested: the one in the SenseCAP M1, and one with the WM1302 on the Pi HAT |
+| Pi 3 Model B+ | Yes, tested with the WM1302 on the Pi HAT |
+| Pi 400 | Should work: it has the processor of the Pi 4. Its 40-pin header is at the back, so the Pi HAT sticks out behind it, or goes on a GPIO cable |
+| Compute Module 4 | Should work: it has the processor of the Pi 4. It needs a carrier board with a 40-pin header |
+| Pi 3 Model B | Should work: it has the same kind of processor as the Pi 3 Model B+, a little slower |
+| Pi Zero 2 W, Pi 3 Model A+ | Not tested yet. They have the processor of the Pi 3, but only 512 MB of memory |
+| Pi 5, Pi 500, Compute Module 5 | Not tested yet. The pins, the SPI and the UART are on a separate chip (RP1); the GPS of the Pi HAT may need an extra setting |
+| Pi 1, Pi Zero, Pi Zero W, Pi 2 Model B | No: they have no 64-bit processor. Only the rare Pi 2 Model B v1.2 has one; it has not been tested |
+
+What the tests showed:
+
+- **The load is small.** On the Pi 3 Model B+ with the WM1302, OpenHop, `lora_pkt_fwd` and oeHoe-OpenHop together used about 6 % of one processor core, and after three days the whole system used about 360 MB of memory. So 1 GB is enough; whether 512 MB is enough has not been tested.
+- **A stable SPI clock.** The SPI clock comes from the core clock of the Pi. On a Pi 4 the one-time setup fixes that clock (`core_freq_min=500` in a `[pi4]` section of `config.txt`). A Pi 3 keeps its own: with the CPU governor `performance`, which the setup also sets, its core clock stays at its maximum (400 MHz on a Pi 3 Model B+).
 
 ## The channels
 
@@ -70,7 +90,7 @@ Why it matters:
 
 ## Not tested yet
 
-- **Raspberry Pi 3B.** It should work with the 64-bit system, but it has not been tested yet.
+- **Other Raspberry Pi models**, such as the Pi 5 and the Pi Zero 2 W: see [Which Raspberry Pi](#which-raspberry-pi).
 - **SenseCAP M1 for 915 MHz** (`sensecap_m1_915`). Its board profile is included, but it has not run on that hardware.
 - **Seeed WM1302 (SPI) for US915 or AS923** on the Seeed WM1302 Pi HAT (`wm1302_pihat_915`, `wm1302_pihat_as923`). Their board profiles are included, but they have not run on that hardware. They need the version of the module with the SX1262 side radio: the AS923 version has one; for the US915 version no source says so for sure, so check it before you buy one.
 - **Other boards with an SX1302 or SX1303 concentrator.** They need an SX1261 or SX1262 side radio and a board profile. Modules without a side radio, such as the RAK2287 in many hotspot miners, do not work.
